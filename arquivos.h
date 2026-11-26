@@ -1,2 +1,2 @@
 void criar();
-void lerArquivo();
+void ler();
