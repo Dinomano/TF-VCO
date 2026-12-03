@@ -1,5 +1,5 @@
 #include <stdio.h>
-#inclkude "metrsuxal3000 menu.h"
+#include "metrsuxal3000 menu.h"
 #include "arquivos.h"
 void menu(){
     int esc;
@@ -16,7 +16,7 @@ void menu(){
 
         }
 do{
-    printf("digite 1 para abrir o menu de edição de save; digite 2 para cadastrar um time; digite 3 para cadastrar uma partida");
+    printf("digite 1 para abrir o menu de ediÃ§Ã£o de save; digite 2 para cadastrar um time; digite 3 para cadastrar uma partida");
     scanf("%d",& esc);
 
    switch(){
@@ -24,7 +24,7 @@ case 1:
     do{
 
         switch(){
-            printf("digite 1 para listagem dos registros;\n digite 2 busca de informações;\n digite 3 para alteração de registros;\n digite 4 para exclusão de registros;\n digite 5 para regra de negócio / processamento;\n digite 9 para fechar o menu de edição de saves\n");
+            printf("digite 1 para listagem dos registros;\n digite 2 busca de informaÃ§Ãµes;\n digite 3 para alteraÃ§Ã£o de registros;\n digite 4 para exclusÃ£o de registros;\n digite 5 para regra de negÃ³cio / processamento;\n digite 9 para fechar o menu de ediÃ§Ã£o de saves\n");
 
     case 1:
 
