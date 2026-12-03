@@ -3,17 +3,21 @@
 #include "arquivos.h"
 
 void criar(){
-    char nome[50];
+    if(fread(quantidadeEquipes, sizeof(int), 1, save) != 1){
+    quantidadeEquipes = 0;
+    }
     printf("Insira o nome do arquivo:\n");
-    scanf(" %s", nome);
-    save = fopen(nome, "wb");
+    scanf(" %s", nomeSave);
+    save = fopen(nomeSave, "wb");
 }
 
 void ler(){
-    char nome[50];
+    if(fread(quantidadeEquipes, sizeof(int), 1, save) != 1){
+    quantidadeEquipes = 0;
+    }
     printf("Insira o nome do arquivo:\n");
-    scanf(" %s", nome);
-    save = fopen(nome, "rb+");
+    scanf(" %s", nomeSave);
+    save = fopen(nomeSave, "rb+");
     if(save == NULL){
         printf("Erro, o arquivo nao existe ou nao foi encontrado.");
     }

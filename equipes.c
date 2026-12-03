@@ -19,11 +19,31 @@ void criarEquipe(){
         }
     }while((quantidade > 10) || (quantidade < 5));
     for(int i = 0; i<quantidade; i++){
-        printf("Insira o nome do %dÂ° jogador:\n", i+1);
+        printf("Insira o nome do %d° jogador:\n", i+1);
         scanf(" %s", aux.integrantes[i]);
     }
     size_t teste = fwrite(&aux, sizeof(struct equipe), 1, save); //escreve a equipe atual no arquivo, o size_t teste recebe o retorno
     if (teste != 1) { //caso o retorno seja diferente de 1, ele indentifica um erro.
         printf("Erro ao escrever no save atual");
+    }else{
+        quantidadeEquipes++;
+        FILE *temp = fopen(nomeSave, "wb");
+        char buffer[1024];
+        int linha_atual = 0;
+        while (fgets(buffer, sizeof(buffer), save) != NULL) {
+            if (linha_atual == 1) {
+                fputs(quantidadeEquipes, temp);
+            } else {
+                fputs(buffer, temp);
+            }
+            linha_atual++;
+        }
+    }
+}
+
+void mostrarEquipes(){
+    char aux[50];
+    for(int i = 0; i < quantidadeEquipes; i++){
+
     }
 }
