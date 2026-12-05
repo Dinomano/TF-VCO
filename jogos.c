@@ -38,19 +38,24 @@ void simularCampeonato(struct campeonato *campeonato){
     switch(campeonato->quantidadeEquipes){
         case 2:
             campeonato->quantidadeJogos = 1;
+            campeonato->totalJogos = 1;
             campeonato->fase = 2;
             break;
         case 4:
             campeonato->quantidadeJogos = 7;
+            campeonato->totalJogos = 7;
             break;
         case 8:
             campeonato->quantidadeJogos = 15;
+            campeonato->totalJogos = 15;
             break;
         case 16:
             campeonato->quantidadeJogos = 31;
+            campeonato->totalJogos = 31;
             break;
         case 32:
             campeonato->quantidadeJogos = 63;
+            campeonato->totalJogos = 63;
             break;
     }
     if (campeonato->fase == 1){
