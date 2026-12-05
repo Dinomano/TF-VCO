@@ -13,6 +13,8 @@ struct campeonato* criar(){
     }
     struct campeonato *campeonato = malloc(sizeof(struct campeonato));
     campeonato->quantidadeEquipes = 0;
+    campeonato->quantidadeJogos = 0;
+    campeonato->fase = 1;
     return campeonato;
 }
 
@@ -27,6 +29,7 @@ struct campeonato* ler(){
     struct campeonato *campeonato = malloc(sizeof(struct campeonato));
     fread(&campeonato->quantidadeEquipes, sizeof(int), 1, save);
     fread(&campeonato->quantidadeJogos, sizeof(int), 1, save);
+    fread(&campeonato->totalJogos, sizeof(int), 1, save);
     fread(&campeonato->fase, sizeof(int), 1, save);
     for(int i = 0; i < campeonato->quantidadeEquipes; i++){
         fread(&campeonato->equipes[i], sizeof(struct equipe), 1, save);
@@ -37,6 +40,7 @@ struct campeonato* ler(){
 void salvar(struct campeonato *campeonato){
     fwrite(&campeonato->quantidadeEquipes, sizeof(int), 1, save);
     fwrite(&campeonato->quantidadeJogos, sizeof(int), 1, save);
+    fwrite(&campeonato->totalJogos, sizeof(int), 1, save);
     fwrite(&campeonato->fase, sizeof(int), 1, save);
     for(int i = 0; i < campeonato->quantidadeEquipes; i++){
         fwrite(&campeonato->equipes[i], sizeof(struct equipe), 1, save);

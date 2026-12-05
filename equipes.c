@@ -2,9 +2,12 @@
 #include <string.h>
 #include "estruturas.h"
 #include "equipes.h"
-#include "arquivos.h"
 
 int criarEquipe(struct campeonato *campeonato){
+    if(campeonato == NULL){
+        printf("Erro, campeonato nao foi carregado\n");
+        return 1;
+    }
     if(campeonato->quantidadeEquipes >= 32){
         printf("Erro, o campeonato ja possui o numero maximo de equipes\n");
         return 1;
@@ -34,6 +37,7 @@ int criarEquipe(struct campeonato *campeonato){
         printf("Insira o nome do %d jogador:\n", i+1);
         scanf(" %s", aux.integrantes[i]);
     }
+    aux.pontos = 0;
     campeonato->equipes[campeonato->quantidadeEquipes - 1] = aux;
     return 0;
 }
@@ -54,6 +58,10 @@ void mostrarEquipes(struct campeonato *campeonato){
 }
 
 int apagarEquipe(struct campeonato *campeonato){
+    if(campeonato == NULL){
+        printf("Erro, campeonato nao foi carregado\n");
+        return 1;
+    }
     if(campeonato->quantidadeEquipes == 0){
         printf("Erro, nao ha equipes cadastradas\n");
         return 1;

@@ -18,6 +18,7 @@ struct campeonato{
     struct jogo jogos[63];
     int quantidadeEquipes; // 4, 8, 16 ou 32
     int quantidadeJogos; //quantidade de jogos a serem jogados
+    int totalJogos; //quantidade de jogos total
     int fase; // 1 = fase de grupos, 2 = mata-mata
 };
 #endif // ESTRUTURAS_H
