@@ -12,6 +12,7 @@ struct campeonato* criar(){
         return NULL;
     }
     struct campeonato *campeonato = malloc(sizeof(struct campeonato));
+    campeonato->quantidadeEquipes = 0;
     return campeonato;
 }
 

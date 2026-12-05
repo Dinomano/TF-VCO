@@ -1,6 +1,7 @@
 #include <stdio.h>
-#include "equipes.h"
+#include <string.h>
 #include "estruturas.h"
+#include "equipes.h"
 #include "arquivos.h"
 
 int criarEquipe(struct campeonato *campeonato){
@@ -38,8 +39,38 @@ int criarEquipe(struct campeonato *campeonato){
 }
 
 void mostrarEquipes(struct campeonato *campeonato){
+    if(campeonato == NULL){
+        printf("Erro, campeonato nao foi carregado\n");
+        return;
+    }
+    if(campeonato->quantidadeEquipes == 0){
+        printf("Erro, nao ha equipes cadastradas\n");
+        return;
+    }
     printf("Equipes:\n");
     for(int i = 0; i<campeonato->quantidadeEquipes; i++){
         printf("Equipe %d - %s\n", i+1, campeonato->equipes[i].nome);
     }
+}
+
+int apagarEquipe(struct campeonato *campeonato){
+    if(campeonato->quantidadeEquipes == 0){
+        printf("Erro, nao ha equipes cadastradas\n");
+        return 1;
+    }
+    char equipe[100];
+    printf("Insira o nome da equipe que deseja apagar:\n");
+    scanf(" %s", equipe);
+    for(int i = 0; i<campeonato->quantidadeEquipes; i++){
+        if(strcmp(equipe, campeonato->equipes[i].nome) == 0){
+            for(int j = i; j<campeonato->quantidadeEquipes-1; j++){
+                campeonato->equipes[j] = campeonato->equipes[j+1];
+            }
+            printf("Equipe %s apagada com sucesso\n", equipe);
+            break;
+        }
+    }
+
+    campeonato->quantidadeEquipes--;
+    return 0;
 }

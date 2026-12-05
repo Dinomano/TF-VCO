@@ -6,8 +6,9 @@
 
 int main()
 {
-    criar();
-    criarEquipe();
-    
+    struct campeonato *campeonato = ler();
+    apagarEquipe(campeonato);
+    mostrarEquipes(campeonato);
+    scanf(" %*c");
     return 0;
 }
